@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>霜轨余烬 · 八轮实机演示方案</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102836;--sea:#174152;--blue:#245869;--jade:#7ce0ce;--gold:#ffdb86;--mist:#bed4db;--paper:#f3f8f7}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.66 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1200px,95%);margin:auto;padding:23px 0 48px}
+button,a,textarea,select{font:inherit;color:inherit}
+a,button,select{cursor:pointer}
+button,a{text-decoration:none;background:none;border:0;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header,nav,.tools,.end,.decision{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{margin-bottom:18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;letter-spacing:1px}
+h1 span{font-size:16px;color:var(--mist);font-weight:400;margin-left:16px}
+.tools{font-size:14px;gap:21px}
+.tools a,.solid{background:var(--gold);color:var(--ink);padding:7px 15px;box-shadow:0 3px #b68d4d;font-weight:bold;border-radius:3px}
+.tools a:hover,.solid:hover{background:#ffeab5;color:#102836}
+.banner{background-size:cover;background-position:center 46%;padding:30px 32px;min-height:208px;display:flex;flex-direction:column;justify-content:center;border:1px solid #ffffff26}
+.banner p{max-width:630px;color:#eef6fa;text-shadow:0 2px 6px #102836}
+.banner strong{color:var(--gold);font-size:14px}
+h2{font-size:clamp(25px,3.2vw,40px);line-height:1.3;margin:8px 0 10px}
+nav{margin:20px 0;gap:4px;flex-wrap:nowrap;overflow:auto;padding:4px 2px}
+nav button{flex:1 0 auto;padding:8px 12px;border-bottom:3px solid #336073;font-size:15px;color:var(--mist)}
+nav [aria-current]{border-color:var(--jade);color:var(--jade);background:#7ce0ce12;font-weight:bold}
+.row{width:100%;display:grid;grid-template-columns:82px 174px minmax(0,1fr) 84px 98px;gap:18px;align-items:center;text-align:left;border-bottom:1px solid #365564;padding:10px 12px}
+.row:hover{background:var(--sea)}
+.row img{display:block;width:82px;height:52px;object-fit:cover;border:1px solid #66848e}
+.row b,.row em{display:block}
+.row em{font-style:normal;color:var(--jade);font-size:13px}
+.row span{font-size:15px;color:#dbe9ed}
+.row small{color:var(--mist);text-align:right}
+.row .passed{color:var(--jade)}
+.row .redo{color:var(--gold)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px;gap:10px}
+.section-head span,.note,#saveState{font-size:14px;color:var(--mist)}
+h3{font-size:19px;color:var(--gold);margin:0 0 8px}
+.section-head h3{margin:0}
+.columns{display:grid;grid-template-columns:1.18fr 1fr;gap:4%;align-items:start}
+.columns section{margin:18px 0}
+ul,ol{padding-left:1.4em;margin:6px 0 0}
+li{padding-left:4px;margin-bottom:9px}
+li::marker{color:var(--jade);font-weight:bold}
+.record{background:var(--sea);padding:19px 24px;border-top:3px solid var(--jade)}
+.check{display:flex;align-items:start;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid #ffffff21}
+input{accent-color:var(--jade);width:19px;height:19px;flex:none;margin:4px 0}
+.question{color:var(--jade);font-weight:bold;margin:16px 0 8px}
+textarea,select{background:#0f2e3d;border:1px solid #5c8896;border-radius:3px;padding:8px 10px}
+textarea{width:100%;resize:vertical;font-size:15px;min-height:110px}
+textarea::placeholder{color:#adc5ce}
+.decision{margin:9px 0}
+.end{padding-top:18px;margin-top:14px;border-top:1px solid #365564;font-size:15px}
+details{padding:15px 0;border-bottom:1px solid #365564}
+summary{cursor:pointer;color:var(--gold);font-weight:bold}
+details p{margin:10px 0 0}
+#printout,.printNotes{display:none}
+@media(max-width:870px){
+ .row{grid-template-columns:70px 1fr auto;gap:4px 12px;padding:12px 4px}
+ .row img{width:70px;grid-row:1/3;height:64px}
+ .row span{grid-column:2/4;grid-row:2;font-size:14px}
+ .row small{grid-column:3;grid-row:1}
+ .row small.time{display:none}
+ .row em{display:inline;margin-right:9px}
+ .columns{grid-template-columns:1fr;gap:0}
+ .banner{padding:20px;min-height:180px}
+ .banner p{font-size:15px}
+ main{width:92%}
+ .record{padding:16px}
+ header{gap:10px}
+ .tools{gap:13px}
+}
+@page{size:A4;margin:16mm}
+@media print{
+ body{background:white;font:11pt/1.55 "Microsoft YaHei",sans-serif}
+ body *{color:#152d3a!important;box-shadow:none!important;text-shadow:none!important}
+ main,button.solid,.end,textarea,select,.decision,.note{display:none}
+ #printout,.printNotes{display:block}
+ .sheet{break-before:page}
+ .sheet:first-child{break-before:auto}
+ .banner{background:none!important;border-bottom:2px solid #248370;min-height:0;padding:0 0 4mm}
+ .banner p{max-width:none}
+ h2{font-size:20pt}
+ h3{font-size:13pt}
+ .columns{display:block}
+ .columns section{margin:4mm 0}
+ .record{background:white;padding:4mm 0}
+ .check,li{padding:2px 0;margin:0 0 3px}
+ .row{display:grid;grid-template-columns:42mm 1fr 19mm 22mm;padding:3mm 0;gap:2mm;break-inside:avoid}
+ .row img{display:none}
+ .row span{font-size:10pt;grid-column:auto;grid-row:auto}
+ .row small,.row small.time{display:block;grid-column:auto;grid-row:auto}
+ .printNotes{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #788f97;min-height:15mm}
+ details{padding:2mm 0}
+}
+</style>
+<main>
+  <header>
+    <h1>霜轨余烬<span>实机演示方案</span></h1>
+    <div class="tools">
+      <button id="save">导出记录</button>
+      <button id="print">打印完整方案</button>
+      <a href="./index.html" target="_blank" rel="noopener">打开现版游戏 ↗</a>
+    </div>
+  </header>
+  <nav aria-label="演示轮次"></nav>
+  <article></article>
+  <footer class="end">
+    <span id="saveState" role="status"></span>
+    <button id="next" class="solid"></button>
+  </footer>
+</main>
+<div id="printout"></div>
+<script>
+"use strict";
+const rounds = [
+  {
+    tab:"操作", title:"第一场战斗能不能轻松上手", name:"操作与命中反馈", minutes:12, image:"蒙德-01",
+    goal:"新玩家能独立打中敌人、躲开攻击，并分辨轻击和重击。",
+    setup:"蒙德星落湖，固定同一把训练大剑、同一组敌人，先关闭伙伴。前两分钟用现版做对照，再切到改进版。",
+    build:[
+      "加入可关闭的辅助瞄准。优先锁定前方可见敌人，手动指向立即接管，隔墙目标和已倒下的敌人自动释放。",
+      "区分普攻、重击和护盾命中的音效、火花与后退距离。只在重击命中时短暂停顿，提供减震选项。",
+      "第一间房只教移动、攻击和闪避。技能在首波结束后提示，保留键鼠和触屏两套操作。"
+    ],
+    demo:[
+      "前 2 分钟先打现版。记录从取得控制到首次命中的秒数，记下第一次受伤的原因。",
+      "接着 4 分钟分别试手瞄和辅助瞄准。绕过石台、切换远近目标，再对着空地挥剑。",
+      "最后 6 分钟交给试玩者。从营地出发，连续试普攻、重击、横向闪避，再换远程武器复测。"
+    ],
+    tests:[
+      "目标为 5 位初次试玩者中至少 4 位在 30 秒内独立完成移动、命中、闪避。计时从角色可以移动开始。",
+      "石台遮挡、目标死亡、手动转向各试 5 次，隔墙锁定和强制抢回目标均为 0 次。",
+      "关闭伤害数字，随机展示 5 次攻击，至少 4 次能分清空挥、命中和打盾。"
+    ],
+    ask:"哪一下最有力量？哪一次攻击没有打向你想打的位置？",
+    fix:"先改锁定范围和输入响应，再调停顿、音量和震动。手动瞄准与触屏操作都要复测。"
+  },
+  {
+    tab:"敌人", title:"关掉名字，还能看懂谁最危险吗", name:"敌人的攻击与配合", minutes:12, image:"蒙德-05",
+    goal:"玩家能读懂敌人的起手动作，在混战中主动改变击杀顺序。",
+    setup:"蒙德千风神殿。沿用第一轮的角色与装备，先单挑再混战。演示版提供隐藏敌人名称的开关。",
+    build:[
+      "先做 6 种可辨识的敌人。近战抬臂、射手拉弓、盾卫举盾、冲锋怪压低身位、投手举弹、治疗者牵线。",
+      "每种敌人完成待机、移动、预警、攻击、受击和倒下动作。判定跟随武器或弹道，地面危险区显示落点。",
+      "安排盾卫保护射手、治疗者支援前排、冲锋怪迫使玩家换位。限制连续冲锋，给躲避留出空隙。"
+    ],
+    demo:[
+      "3 分钟逐个看完整攻击，专门试一次提前躲、一次贴着预警边缘躲。",
+      "4 分钟打盾卫、射手、治疗者组合。先打前排，再试绕后切断治疗，对比耗时和掉血。",
+      "5 分钟隐藏名字，增加冲锋怪和投手，记录看不清的伤害与卡在石柱后的敌人。"
+    ],
+    tests:[
+      "看过一次动作后，隐藏名字能辨认至少 5 种敌人的下一步攻击，共 6 种。",
+      "逐帧复核 12 次攻击，预警结束前没有扣血，落点与实际伤害区域相符。",
+      "连续清理 3 个混编房间，敌人没有卡墙、隔墙近战或死亡后继续治疗。"
+    ],
+    ask:"再打一次，你会先杀谁？哪次掉血让你觉得没法躲？",
+    fix:"优先修预警时长、碰撞范围和寻路。辨认困难时先改轮廓与动作，再调生命和伤害。"
+  },
+  {
+    tab:"首领", title:"让玩家第二次挑战时知道怎么赢", name:"首领战与专属奖励", minutes:15, image:"蒙德-06",
+    goal:"一场首领战有可以学会的规律，击败它后能带走一招，并在下一场用出来。",
+    setup:"蒙德古塔断桥。先演示一场完整首领战，再用同装备重试。选取首领招式后，沿北侧道路走到璃月。",
+    build:[
+      "为首个首领设计独立轮廓、入场和退场动作。第一阶段教侧闪，第二阶段增加折返冲锋，低血量时组合已见招式。",
+      "地面提前显示冲锋路径，撞上断柱后暴露弱点。阶段切换时清掉旧预警，避免玩家在镜头恢复前受伤。",
+      "奖励加入可装到武器上的风痕斩。按 Q 准备，下一次命中沿挥击方向延伸风刃，显示冷却和触发结果。"
+    ],
+    demo:[
+      "5 分钟完整挑战，记录第一次被击中的招式。玩家倒下后看伤害来源和躲避提示。",
+      "5 分钟重试，主动引导冲锋撞柱，抓住破绽输出。另用测试存档检查跨阶段爆发伤害。",
+      "5 分钟领取奖励，步行进入璃月，分别用近战与远程武器触发一次，再测试保留原招式的分支。"
+    ],
+    tests:[
+      "试玩者能指出至少 2 个攻击前兆，并在重试时成功利用一次首领破绽。",
+      "连续测试 3 次阶段切换，镜头遮挡期间受伤、旧预警残留、首领卡死均为 0 次。",
+      "装配、保留、跨区三种情况分别通过。一次准备只消耗一次，奖励无法重复领取。"
+    ],
+    ask:"第二次你改变了哪一步？拿到风痕斩后，你会怎样挑选攻击位置？",
+    fix:"先修避无可避的伤害和阶段切换，再调整血量。首领奖励若只提高伤害，补上方向或时机选择。"
+  },
+  {
+    tab:"联动", title:"换一个伙伴，能不能换一种打法", name:"元素反应与伙伴", minutes:15, image:"稻妻-03",
+    goal:"同一房间能用控场、连锁或爆发解决，玩家知道每次反应由谁触发。",
+    setup:"稻妻镇守之森。固定怪物站位、武器等级和基础伤害，先单人，再带伙伴，分别试手动与自动释放。",
+    build:[
+      "先实现水冰冻结、冰冻重击碎冰、水雷感电、火雷爆炸。统一元素附着、持续时间、消耗顺序和连锁上限。",
+      "伙伴手动战技与大招沿用 H、J。自动模式下允许保留大招，显示伙伴目标和就绪提示。",
+      "在敌人头顶显示短暂元素图标。玩家伤害、伙伴伤害和反应伤害分开记录，敌方预警始终可见。"
+    ],
+    demo:[
+      "3 分钟先独自作战，再让水系伙伴铺水，使用冰系攻击冻结，最后用重击碎冰。",
+      "6 分钟在同一波敌人中换成雷系连锁和火雷爆炸，试分散与聚集两种站位。",
+      "6 分钟分别用自动和手动模式，同屏放主角与伙伴大招，检查预警、冷却和伤害归属。"
+    ],
+    tests:[
+      "4 条反应路径各复现 3 次，触发、元素消耗与伤害记录一致，无无限连锁。",
+      "切换伙伴后，试玩者能不看说明复现两种反应，并说出各自适合处理的敌群。",
+      "连续 3 次双大招叠加测试，危险区依然可辨，手动保留的大招没有被自动释放。"
+    ],
+    ask:"你更愿意让伙伴自动放技能，还是等你发出指令？什么场合会换人？",
+    fix:"先修触发顺序、自动释放时机与特效遮挡，暂缓增加新反应，直到现有组合可以稳定复现。"
+  },
+
+  {
+    tab:"地图", title:"从上一张地图走进下一张地图", name:"道路与地形互动", minutes:15, image:"璃月-02",
+    goal:"玩家能辨认来路和去向，还能利用场景躲避或反击。",
+    setup:"用蒙德湖畔木桥、璃月矿道、稻妻雷电裂谷和至冬冰面做对照。先走同一路线，再走随机支路。",
+    build:[
+      "把营地改成可辨认的补给区，首战使用不同构图。手绘四段连接地带，桥墩、河岸、洞口与门槛在两端对齐。",
+      "保留步行、停下、折返。已清理路线允许加速，伙伴跟随过桥。只在抵达目标房间后开始战斗。",
+      "加入可挡弹的掩体、可触发的矿车、导电水面与低摩擦冰面。给每种危险地形保留安全绕行线。"
+    ],
+    demo:[
+      "4 分钟并排对照旧木桥和新河岸。走到桥中央停下、暂停、恢复、掉头，再进入下一房间。",
+      "6 分钟用矿车撞敌，引敌站上导电水面，在冰面上闪避。再从安全路径通关。",
+      "5 分钟走一次支路往返，再比较同一主线的累计赶路时间。长路线使用事先跑完的完整记录。"
+    ],
+    tests:[
+      "四个方向各往返 3 次，角色与伙伴无瞬移、穿墙、卡桥、提前开战或重复刷奖励。",
+      "3 种互动地形均能被玩家主动利用，且不依赖特定武器或元素也能通过。",
+      "同一主线走两次，目标为快速通行时累计通道时间比旧版实测减少至少 25%，保留随时停下与折返。"
+    ],
+    ask:"在哪一段你感觉场景突然变了？哪处地形让你主动改变站位？",
+    fix:"先校准路口、人物脚底与碰撞，再调整镜头速度。逐段排查接缝，保留可控制的完整过路过程。"
+  },
+  {
+    tab:"成长", title:"同一个角色，三局能玩出三种打法吗", name:"局内成长与随机事件", minutes:20, image:"须弥-04",
+    goal:"玩家看到奖励时会考虑搭配，拿到它后愿意改变攻击方式或下一间房的选择。",
+    setup:"须弥梦境花园。用同一个角色、同一组敌人和三份选择强化前的演示存档，最后从空白存档验证获取流程。",
+    build:[
+      "先做 12 项能改变操作的强化，分为闪避反击、伙伴协攻、元素连锁三组。每组至少有一个起步效果和一个组合效果。",
+      "首个强化提前到第二场战斗结束前。三选一排除无法触发的选项，写清触发条件、冲突和实际变化。",
+      "让玩家选择稳妥补给、带风险的精英奖励或未知事件。加入换血换宝、救援、限时挑战，控制连续重复。"
+    ],
+    demo:[
+      "前 12 分钟每套打法各 4 分钟。相同敌群分别用闪避反击、伙伴追打、元素连锁处理。",
+      "4 分钟展示一次低血量选补给、一次高血量选精英。记录玩家选择前的理由。",
+      "4 分钟从头开始，确认普通玩家能遇到强化并组成第一对搭配。保存实际出现的选项。"
+    ],
+    tests:[
+      "三套打法都能通过同一场测试，且分别完成一次反击、追打和连锁。演示记录可追溯到所选强化。",
+      "从头试玩 5 次，均在第二场战斗结束前获得第一次选择，三选一至少有两项当场可用。",
+      "玩家能说明一次放弃高数值奖励的原因，并当场演示选择如何改变了操作。"
+    ],
+    ask:"哪次选择最纠结？如果马上再开一局，你还想试哪两个强化？",
+    fix:"先改触发条件与奖励出现顺序。若三套都靠同一种普通攻击解决，重做缺少操作差别的强化。"
+  },
+  {
+    tab:"全区", title:"八个地区各自有什么值得记住的地方", name:"八区扩展与快速冒险", minutes:20, image:"纳塔-04",
+    goal:"从任意地区起步，玩家能在一次短局里遇到不同地形、敌人组合和首领奖励。",
+    setup:"会前完成全地图测试。现场随机抽一个首站，完整打完三地区快速冒险，再由试玩者指定一个地区抽查。",
+    build:[
+      "把前六轮验证过的设计扩展到 48 个场景。蒙德风场、璃月矿车、稻妻导电、须弥藤蔓、枫丹水流、纳塔熔岩、挪德卡莱磁场、至冬冰面。",
+      "分批制作 32 种有独立战术作用的敌人、8 套首领外观与独有攻击、8 种可继承招式。每区首领至少有一招必须换位应对。",
+      "把强化分批扩到 60 项。快速冒险每区精选 2 至 3 场普通战、1 次分支选择和 1 场首领战。完整冒险保留八区路线。"
+    ],
+    demo:[
+      "会前按每区一份记录提交 8 份试玩结果，列明六个场景、特色地形、首领和奖励的测试结论。",
+      "现场前 15 分钟从出发台直接开快速冒险，正常领取和装配奖励，记录实际用时。超时继续打完并如实记录。",
+      "最后 5 分钟抽查另一个首领，用上一地区奖励触发组合。核对敌人的攻击和地形是否相互配合。"
+    ],
+    tests:[
+      "48 个场景均有出入口、可达性和特色互动记录。8 个首站都能通过主路，支路允许来回。",
+      "8 个首领奖励分别通过装配、释放与跨区保留测试。32 种敌人与 60 项强化都有可复现的触发记录。",
+      "会前至少 5 次成功的标准难度快速局，中位用时目标为 10 至 15 分钟。另列全部尝试次数和失败位置。"
+    ],
+    ask:"离开一个地区后，你记得它的哪条战斗规则？哪两个地区玩起来仍然相似？",
+    fix:"每次只扩两个地区，分别复测后合并。某区不合格就回到对应的敌人、首领或地图轮次修正，再抽查相邻地区。"
+  },
+  {
+    tab:"整局", title:"打完或失败之后，还愿意再开一局吗", name:"完整通关与盲测", minutes:45, image:"至冬-05",
+    goal:"验证八区体验、断点续玩、失败重试和长期挑战，最后由初次接触游戏的人独立决定是否再玩。",
+    setup:"使用普通发布版本和新测试档。提前安排 5 位新玩家独立体验快速局。现场从出发台开始八区冒险，保留完整过程。",
+    build:[
+      "过房结算后保存路线、随机状态、装备、伙伴、强化、房间奖励和首领进度。异常退出恢复最近安全房，损坏时回退上份有效存档。",
+      "加入失败原因、同队重试、换队重开和本局搭配回顾。通关后解锁无尽挑战，优先增加敌群组合和场地约束。",
+      "固定测试设备、浏览器和分辨率，记录激战掉帧、输入丢失、音效重叠与特效遮挡。键鼠与触屏分别复测。"
+    ],
+    demo:[
+      "前 5 分钟复盘新玩家录像与记录。重点看首次受伤、首次搭配和结束后 60 秒的自主操作。",
+      "接着从新档连续跑八区，途中关闭页面再恢复一次，检查装备和已领取奖励。完整局目标 30 至 45 分钟，超时照实计入。",
+      "结算后演示同队重试、换队起步和无尽挑战。会前另跑失败分支与 20 波压力测试，现场展示问题清单和复测证据。"
+    ],
+    tests:[
+      "至少连续 3 次在不同安全房关闭并恢复，装备、伙伴、奖励、路线与保存前一致。完整跑通八区，无卡死、丢档或重复领奖。",
+      "5 位新玩家中至少 4 位能说出一次受伤原因。至少 3 位在局末 60 秒内自愿再次开始，过程中不给重开提示。",
+      "记录快速局和完整局实际用时、失败点与无尽 20 波结果。目标设备激战时至少 95% 的帧耗时不超过 33.3 毫秒。"
+    ],
+    ask:"最想马上重开的理由是什么？如果你想关掉游戏，是从哪一刻开始的？",
+    fix:"丢档、卡死、无法操作先修复。重开意愿低时按录像定位首次无聊或挫败的位置，回到相应轮次测试原因。"
+  }
+];
+
+const $ = selector => document.querySelector(selector);
+const storageKey = "frostline.demo.review.v1";
+const emptyEntry = () => ({checked:[false,false,false],notes:"",decision:"待演示"});
+let data = rounds.map(emptyEntry);
+let persistent = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved) && saved.length === rounds.length) {
+    data = saved.map(entry => {
+      if (!entry || !Array.isArray(entry.checked) || entry.checked.length !== 3) return emptyEntry();
+      return {checked:entry.checked.map(Boolean),notes:String(entry.notes || ""),decision:entry.decision};
+    });
+  }
+} catch { persistent = false; }
+const choices = ["待演示","待复测","通过"];
+const scene = r => "八地区像素场景设计/独立场景/" + r.image + ".png";
+const total = rounds.reduce((sum,r) => sum + r.minutes, 0);
+const number = i => String(i+1).padStart(2,"0");
+function verdict(entry) {
+  if (entry.decision === "通过" && entry.checked.every(Boolean)) return "通过";
+  return entry.decision === "待复测" ? "待复测" : "待演示";
+}
+function showStatus() {
+  const passed = data.filter(entry => verdict(entry) === "通过").length;
+  $("#saveState").textContent = "已通过 " + passed + " / 8 轮　" +
+    (persistent ? "勾选与反馈保存在当前浏览器，可导出为文本。" : "此浏览器无法保存记录，请在关闭前导出。");
+}
+function storeReview() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(data));
+    persistent = true;
+  } catch { persistent = false; }
+  showStatus();
+}
+function banner(r,kicker,heading,goal) {
+  return '<div class="banner" style="background-image:linear-gradient(90deg,#102836fc 0%,#102836df 40%,#10283618 92%),url(&quot;' +
+    scene(r) + '&quot;)"><strong>' + kicker + '</strong><h2>' + heading + '</h2><p>' + goal + '</p></div>';
+}
+function overview() {
+  const rows = rounds.map((r,i) => {
+    const status = verdict(data[i]);
+    const style = status === "通过" ? "passed" : status === "待复测" ? "redo" : "";
+    return '<button class="row" data-round="' + (i+1) + '"><img alt="" src="' + scene(r) + '"><b><em>第 ' + number(i) +
+      ' 轮</em>' + r.name + '</b><span>' + r.goal + '</span><small class="time">' + r.minutes +
+      ' 分钟</small><small class="' + style + '">' + status + '</small></button>';
+  }).join("");
+  return banner(rounds[0],"开发与试玩计划","八轮实机演示，从第一击到再开一局",
+    "每轮交付一个能亲手玩的版本。先在蒙德把一场战斗做顺，再扩展到八个地区。每轮都由你决定通过或返工。") +
+    '<div class="section-head"><h3>选择一轮查看演示步骤和验收表</h3><span>预计现场共 ' + total +
+    ' 分钟，另计开发、预演和复测</span></div>' + rows +
+    '<details open><summary>第一轮开始前，先保留现版作对照</summary>' +
+    '<p>打开现版游戏，选蒙德，记录从能移动到首次命中的时间、第一处看不明白的受伤、第一件愿意换上的装备。保留版本副本、角色、武器、伙伴、路线和录像。现版敌群随机，第一轮开发时为对照版和新版补上相同的测试敌群。</p>' +
+    '<p>现版八区各有 6 张场景，营地与首战同图。556 条怪物记录共用 6 类基础行为，8 位地区首领对应 2 种可带走的招式，局内强化有 6 项。主线共 55 段通道，按当前速度直走约 111 秒，实测时只累计人在通道内的移动时间。</p></details>' +
+    '<details open><summary>每轮交付与复测规则</summary>' +
+    '<p>交付独立试玩入口、版本号、复现步骤、演示存档或固定敌群、未剪辑实机录像及已知问题。先看同条件对照，再交给你操作。测试存档与正式进度分开。现场时间是预算，超时、失败局和返工都要记录。</p>' +
+    '<p>全部检查项有证据后才能手动选通过。失败时写下触发步骤、预期与实际表现，同轮修复后重新演示，再复查上一轮。进度只统计正式通过的轮次。盲测使用新玩家独立操作，5 人结果只作小样本判断。</p></details>';
+}
+function list(items,type) {
+  return "<"+type+">"+items.map(item => "<li>"+item+"</li>").join("")+"</"+type+">";
+}
+function detail(i, print=false) {
+  const r = rounds[i], entry = data[i];
+  const fields = r.tests.map((test,j) => '<label class="check"><input type="checkbox" data-check="' + j + '" ' +
+    (entry.checked[j] ? "checked" : "") + '><span>' + test + '</span></label>').join("");
+  const options = choices.map(text => '<option' + (text === verdict(entry) ? ' selected' : '') +
+    (text === "通过" && !entry.checked.every(Boolean) ? ' disabled' : '') + '>' + text + '</option>').join("");
+  return banner(r,"第 " + number(i) + " 轮　" + r.name + "　预计 " + r.minutes + " 分钟",r.title,r.goal) +
+    '<div class="columns"><div><section><h3>演示准备</h3><p>' + r.setup + '</p></section>' +
+    '<section><h3>本轮开发范围</h3>' + list(r.build,"ul") + '</section>' +
+    '<section><h3>现场怎么试</h3>' + list(r.demo,"ol") + '</section></div>' +
+    '<div><section class="record"><h3>验收清单</h3>' + fields +
+    '<p class="question">' + r.ask + '</p>' +
+    (print ? '<p>结论　' + verdict(entry) + '</p><div class="printNotes"></div>' :
+    '<textarea aria-label="实机反馈" placeholder="填写版本、设备、实测结果、复现步骤和录像位置…"></textarea>' +
+    '<div class="decision"><label for="decision">本轮结论</label><select id="decision">' + options +
+    '</select></div><p class="note">三项都勾选后，可手动选「通过」。</p>') +
+    '</section><section><h3>未通过时先改什么</h3><p>' + r.fix + '</p></section></div></div>';
+}
+let page = 0;
+function render() {
+  const requested = Number(location.hash.slice(1));
+  page = Number.isInteger(requested) && requested >= 0 && requested <= rounds.length ? requested : 0;
+  $("nav").innerHTML = ["总览",...rounds.map((r,i) => number(i)+" "+r.tab)].map((text,i) =>
+    '<button data-round="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + text + '</button>').join("");
+  $("article").innerHTML = page ? detail(page-1) : overview();
+  $("#next").textContent = page === 8 ? "回到总览" : page ? "下一轮 · " + rounds[page].name : "查看第一轮";
+  if (page) {
+    const entry = data[page-1];
+    $("textarea").value = entry.notes;
+    $("textarea").oninput = event => { entry.notes=event.target.value; storeReview(); };
+    $("#decision").onchange = event => { entry.decision=event.target.value; storeReview(); };
+    document.querySelectorAll("[data-check]").forEach(box => {
+      box.onchange = () => {
+        entry.checked[Number(box.dataset.check)] = box.checked;
+        if (!box.checked && entry.decision === "通过") entry.decision="待复测";
+        $("#decision").options[2].disabled = !entry.checked.every(Boolean);
+        $("#decision").value = verdict(entry);
+        storeReview();
+      };
+    });
+  }
+  showStatus();
+  $("nav [aria-current]").scrollIntoView({block:"nearest",inline:"nearest"});
+  window.scrollTo(0,0);
+}
+document.addEventListener("click", event => {
+  const link = event.target.closest("[data-round]");
+  if (link) location.hash = link.dataset.round;
+});
+$("#next").onclick = () => { location.hash = (page+1)%9; };
+$("#save").onclick = () => {
+  const lines = ["霜轨余烬　八轮实机验收记录",new Date().toLocaleString("zh-CN")];
+  rounds.forEach((r,i) => {
+    const entry = data[i];
+    lines.push("",number(i)+" "+r.name+"　"+verdict(entry));
+    r.tests.forEach((test,j) => lines.push((entry.checked[j] ? "[通过] " : "[待核对] ")+test));
+    lines.push("试玩反馈　"+(entry.notes || "未记录"));
+  });
+  const anchor = document.createElement("a");
+  anchor.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/plain;charset=utf-8"}));
+  anchor.download="霜轨余烬-实机验收记录.txt";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(anchor.href),1000);
+};
+window.addEventListener("beforeprint", () => {
+  const printout = $("#printout");
+  printout.innerHTML = '<div class="sheet">'+overview()+'</div>' +
+    rounds.map((r,i) => '<div class="sheet">'+detail(i,true)+'</div>').join("");
+  printout.querySelectorAll(".printNotes").forEach((el,i) => { el.textContent = "试玩反馈　" + data[i].notes; });
+});
+window.addEventListener("afterprint", () => { $("#printout").replaceChildren(); });
+$("#print").onclick = () => window.print();
+window.addEventListener("hashchange",render);
+render();
+</script>
+</html>

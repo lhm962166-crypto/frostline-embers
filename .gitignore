@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.docx-build-deps/
+*.log
+.DS_Store
+Thumbs.db
+版本备份/
+UnityProject/
+unity-slice-windrise/
+*.zip
+*.mp4
+*.mov
+*.docx
+*.7z
+*.rar

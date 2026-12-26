@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <title>霜轨余烬</title>
+  <link rel="stylesheet" href="style.css?v=round47">
+  <link rel="stylesheet" href="interface.css?v=round62">
+  <script defer src="arsenal-data.js"></script>
+  <script defer src="weapon-adaptations.js?v=round12"></script>
+  <script defer src="arsenal.js?v=round46"></script>
+  <script defer src="weapon-passives.js?v=round19"></script>
+  <script defer src="crew.js"></script>
+  <script defer src="portrait-data.js"></script>
+  <script defer src="avatar-textures.js?v=round30"></script>
+  <script defer src="avatar-rigs.js?v=round68"></script>
+  <script defer src="animated-sheets-manifest.js?v=round72"></script>
+  <script defer src="sprite-sheet-anim.js?v=round72"></script>
+  <script defer src="avatar-render.js?v=round66"></script>
+  <script defer src="weapon-motion.js?v=round10"></script>
+  <script defer src="bow-combat-data.js"></script>
+  <script defer src="weapon-render.js?v=round48"></script>
+  <script defer src="cast-presentations.js?v=skill-direction"></script>
+  <script defer src="cast-art.js?v=skill-direction"></script>
+  <script defer src="form-sprites.js?v=round68"></script>
+  <script defer src="stance-sprites.js"></script>
+  <script defer src="stance-art.js"></script>
+  <script defer src="form-transitions.js?v=round36"></script>
+  <script defer src="enemy-region-data.js"></script>
+  <script defer src="monster-data.js?v=round2"></script>
+  <script defer src="monster-moves.js?v=leaders"></script>
+  <script defer src="regional-terrain.js?v=round68"></script>
+  <script defer src="scene-data.js?v=round24"></script>
+  <script defer src="content.js?v=round6"></script>
+  <script defer src="run-growth.js?v=round61"></script>
+  <script defer src="adventure-perks.js?v=round19"></script>
+  <script defer src="combat-builds.js?v=round19"></script>
+  <script defer src="boss-roster.js?v=leaders"></script>
+  <script defer src="boss-combat.js?v=round51"></script>
+  <script defer src="boss-mechanics.js?v=round33"></script>
+  <script defer src="weekly-boss-signatures.js?v=round33"></script>
+  <script defer src="world-boss-signatures.js?v=round56"></script>
+  <script defer src="boss-rewards.js?v=round19"></script>
+  <script defer src="monster-combat.js?v=round41"></script>
+  <script defer src="combat-feel.js?v=round61"></script>
+  <script defer src="elemental-combat.js?v=round23"></script>
+  <script defer src="combat-balance.js?v=round19"></script>
+  <script defer src="damage-feedback.js?v=round10"></script>
+  <script defer src="audio-samples.js?v=audio2"></script>
+  <script defer src="game-audio.js?v=round63"></script>
+  <script defer src="soul-knight-combat.js?v=round63"></script>
+  <script defer src="combat.js?v=round68"></script>
+  <script defer src="crew-combat.js?v=round3"></script>
+  <script defer src="specialist-combat.js?v=audio2"></script>
+  <script defer src="gallery-roster.js?v=round44"></script>
+  <script defer src="character-passives.js?v=round52"></script>
+  <script defer src="character-talents.js"></script>
+  <script defer src="character-constellations.js?v=round68"></script>
+  <script defer src="gallery-actions.js?v=round63"></script>
+  <script defer src="gallery-combat.js?v=round68"></script>
+  <script defer src="dungeon.js?v=round63"></script>
+  <script defer src="passage.js?v=round18"></script>
+  <script defer src="sprites.js"></script>
+  <script defer src="art.js?v=round70"></script>
+  <script defer src="monster-art.js?v=round64"></script>
+  <script defer src="boss-art.js?v=round28"></script>
+  <script defer src="passage-art.js?v=round68"></script>
+  <script defer src="partner-roster.js"></script>
+  <script defer src="partner-skills.js?v=round4"></script>
+  <script defer src="partner-effects.js?v=round39"></script>
+  <script defer src="partners.js?v=round68"></script>
+  <script defer src="burst-direction.js"></script>
+  <script defer src="burst-scene-art.js?v=round25"></script>
+  <script defer src="skill-direction.js"></script>
+  <script defer src="skill-presentation.js"></script>
+  <script defer src="burst-presentation.js?v=round68"></script>
+  <script defer src="relic-data.js?v=1"></script>
+  <script defer src="relics.js?v=round52"></script>
+  <script defer src="relic-combat.js?v=round18"></script>
+  <script defer src="relic-ui.js?v=round46"></script>
+  <script defer src="food-data.js?v=round68"></script>
+  <script defer src="food-system.js?v=round53"></script>
+  <script defer src="run-backpack.js?v=round67"></script>
+  <script defer src="housing-hub.js?v=round68"></script>
+  <script defer src="daily-and-poster.js?v=round63"></script>
+  <script defer src="adventure-save.js?v=round54"></script>
+  <script defer src="endless.js?v=round14"></script>
+  <script defer src="interface.js?v=round67"></script>
+  <script defer src="release-polish.js?v=round14"></script><script defer src="game.js?v=round67"></script>
+</head>
+<body>
+  <div class="cabinet">
+    <header class="masthead">
+      <div class="brand" id="hud-brand">
+        <span class="brand-icon" aria-hidden="true"><i></i></span>
+        <div><h1>霜轨余烬</h1><p class="wordmark">FROSTLINE</p></div>
+      </div>
+      <div class="hud-party" id="hud-party" hidden>
+        <button class="hud-hero hud-flat" type="button" data-hud-tab="equipment" title="查看角色与装备">
+          <img id="hud-hero-portrait" alt="" width="48" height="48">
+          <span class="hud-resources">
+            <strong id="hud-hero-name"></strong>
+            <span class="hud-vital hp"><i id="hud-hp-fill"></i><b id="hud-hp-text"></b><small>生命</small></span>
+            <span class="hud-vital shield" id="hud-shield" hidden><i id="hud-shield-fill"></i><b id="hud-shield-text"></b><small>护盾</small></span>
+          </span>
+        </button>
+        <button class="hud-ally hud-flat" id="hud-ally" type="button" data-hud-tab="partner" hidden title="查看伙伴状态与自动施法设置">
+          <img id="hud-ally-portrait" alt="" width="40" height="40">
+          <span><strong id="hud-ally-name"></strong><small id="hud-ally-skill"></small><span class="hud-charge"><i id="hud-ally-fill"></i></span><small id="hud-ally-burst"></small></span>
+        </button>
+      </div>
+      <div class="stage-bar">
+        <span class="stage-light" aria-hidden="true"></span>
+        <div><h2 id="stage-title">尘歌壶 / 云庭</h2><span id="stage-detail">自由探索</span><span id="build-combat-tracker" hidden></span></div>
+      </div>
+      <div class="top-actions">
+        <div class="hud-coin" id="hud-coin" hidden><canvas data-pixel-icon="coin" width="20" height="20" aria-hidden="true"></canvas><strong id="hud-coin-count">0</strong></div>
+        <button class="hud-tool" id="hud-guide-toggle" type="button" data-hud-tab="guide" title="庭院指引"><canvas data-pixel-icon="compass" width="20" height="20" aria-hidden="true"></canvas><span>指引</span></button>
+        <button class="hud-tool" id="hud-bag-toggle" type="button" title="打开局内背包 (B / Tab)" hidden><canvas data-pixel-icon="book" width="20" height="20" aria-hidden="true"></canvas><span>背包 B</span></button>
+        <button class="hud-tool" id="hud-details-toggle" type="button" data-hud-tab="stats" title="本局详情" hidden><canvas data-pixel-icon="book" width="20" height="20" aria-hidden="true"></canvas><span>战况</span></button>
+        <button class="hud-tool" id="hud-settings-toggle" type="button" data-hud-tab="settings" title="设置"><canvas data-pixel-icon="gear" width="20" height="20" aria-hidden="true"></canvas><span>设置</span></button>
+        <button class="tool-button" id="pause" type="button" disabled>暂停 <kbd>Esc</kbd></button>
+      </div>
+    </header>
+
+    <main class="console">
+      <section class="main-deck" aria-label="游戏">
+        <div class="viewport-frame">
+          <div id="viewport" class="viewport">
+            <canvas id="arena" width="960" height="560" aria-label="俯视角战斗场地"></canvas>
+            <div class="hud-orientation-hint" aria-hidden="true">横屏游玩可获得更大的战斗视野</div>
+            <button type="button" class="hud-map" id="hud-map" data-hud-tab="map" hidden title="展开区域地图">
+              <span class="hud-map-label"><canvas data-pixel-icon="map" width="20" height="20" aria-hidden="true"></canvas>地图 <b>+</b></span>
+              <span class="minimap hud-minimap" id="hud-minimap" aria-hidden="true"></span>
+            </button>
+            <div class="boss-meter" id="boss-meter" hidden>
+              <span id="boss-label"></span>
+              <div class="boss-track"><div id="boss-fill"></div></div>
+              <span id="boss-mechanic" hidden></span>
+            </div>
+            <div class="announcement" id="announcement" hidden></div>
+            <div class="combat-lesson" id="combat-lesson" hidden aria-live="polite"></div>
+            <section class="welcome-guide" id="welcome-guide" hidden aria-label="初次历练指引">
+              <b>初次历练</b><p>已准备起始装备。先从快速冒险熟悉战斗，或自由调整配装。</p>
+              <div><button type="button" data-guide="adventure">前往冒险家协会</button><button type="button" data-guide="forge">查看武器</button><button type="button" data-guide="companion">伙伴</button><button type="button" data-guide="keeper">角色</button><button type="button" data-guide="skip">跳过</button></div>
+            </section>
+            <div class="talent-alerts" id="talent-alerts" aria-live="polite" hidden></div>
+            <div class="interaction-tip" id="interaction-tip" hidden><kbd>E</kbd> <span></span></div>
+            <div id="overlay" class="overlay" hidden></div>
+          </div>
+          <div class="hud-command" id="hud-command">
+            <div id="hud-joystick" class="hud-joystick" aria-label="移动摇杆" hidden>
+              <i class="joystick-ring"></i><i class="joystick-thumb" id="hud-joystick-thumb"></i>
+            </div>
+            <button class="hud-weapon hud-flat" id="hud-weapon" data-hud-tab="equipment" type="button" hidden>
+              <span class="hud-weapon-art" id="hud-weapon-art" aria-hidden="true"></span>
+              <span><small>当前武器</small><strong id="hud-weapon-name"></strong></span>
+            </button>
+            <div class="hud-quick-foods" id="hud-quick-foods" hidden></div>
+            <div class="hud-hub-help" id="hud-hub-help">自由探索 · 点击人物交谈</div>
+            <div class="touch-actions" id="touch-actions" hidden>
+              <button type="button" class="hud-action" id="touch-interact" hidden><canvas data-pixel-icon="interact" width="20" height="20"></canvas><span id="touch-interact-label">互动</span><kbd>E</kbd></button>
+              <button type="button" class="hud-action" id="touch-swap"><canvas data-pixel-icon="swap" width="20" height="20"></canvas><span>切换</span><kbd data-key-action="swap">R</kbd></button>
+              <button type="button" class="hud-action" id="touch-dash"><canvas data-pixel-icon="dash" width="20" height="20"></canvas><span>闪避</span><kbd data-key-action="dash">Space</kbd><b class="action-state"></b></button>
+              <button type="button" class="hud-action hud-primary-action" id="touch-fire"><canvas data-pixel-icon="fire" width="20" height="20"></canvas><span>普攻</span><kbd data-key-action="fire">Z</kbd></button>
+              <button type="button" class="hud-action" id="touch-skill" hidden><canvas data-pixel-icon="skill" width="20" height="20"></canvas><span>战技</span><kbd data-key-action="skill">F</kbd><b class="action-state"></b></button>
+              <button type="button" class="hud-action" id="touch-heavy" hidden><canvas data-pixel-icon="heavy" width="20" height="20"></canvas><span>重击</span><kbd data-key-action="heavy">C</kbd></button>
+              <button type="button" class="hud-action" id="touch-ultimate" hidden><canvas data-pixel-icon="burst" width="20" height="20"></canvas><span>大招</span><kbd data-key-action="ultimate">G</kbd><b class="action-state"></b></button>
+              <button type="button" class="hud-action" id="touch-partner" hidden><canvas data-pixel-icon="ally" width="20" height="20"></canvas><span>伙伴技</span><kbd data-key-action="partnerSkill">H</kbd><b class="action-state"></b></button>
+              <button type="button" class="hud-action" id="touch-partner-burst" hidden><canvas data-pixel-icon="allyburst" width="20" height="20"></canvas><span>伙伴大招</span><kbd data-key-action="partnerBurst">J</kbd><b class="action-state"></b></button>
+              <button type="button" class="hud-action" id="touch-core"><canvas data-pixel-icon="core" width="20" height="20"></canvas><span>首领技</span><kbd data-key-action="core">Q</kbd><b class="action-state"></b></button>
+            </div>
+          </div>
+          <div class="stage-footer">
+            <span id="objective" aria-live="polite">选定首站，击败守卫并夺取它的招式。</span>
+            <span id="save-indicator" class="save-indicator" hidden></span><span class="encounter" id="encounter"></span>
+          </div>
+        </div>
+
+        <div class="controls-strip" aria-label="操作说明">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+          <span class="combat-guide-item"><i class="mouse-icon" aria-hidden="true"></i> 瞄准 / 左键攻击</span>
+          <span class="combat-guide-item"><kbd>Z</kbd> 辅助普攻</span>
+          <span class="combat-guide-item" id="key-guide-heavy"><kbd>C</kbd> 武器重击</span>
+          <span><kbd>Space</kbd> 闪避</span>
+          <span><kbd>E</kbd> 互动</span>
+          <span class="housing-guide-item" hidden>点击 NPC 自动走近</span>
+          <span class="combat-guide-item"><kbd>R</kbd> 切换武器 / 备用攻击</span>
+          <span class="combat-guide-item" id="key-guide-skill" hidden><kbd>F</kbd> 角色技能</span>
+          <span class="combat-guide-item" id="key-guide-ultimate" hidden><kbd>G</kbd> 角色大招</span>
+          <span class="combat-guide-item" id="key-guide-partner" hidden><kbd>H</kbd> 伙伴战技 <kbd>J</kbd> 伙伴大招</span>
+          <span class="combat-guide-item" id="key-guide-core"><kbd>Q</kbd> Boss 招式</span>
+        </div>
+        <p class="touch-help combat-touch-help">左半屏拖动移动，右半屏按住手瞄攻击，普攻键辅助瞄准。可横屏游玩。</p>
+        <p class="touch-help housing-touch-help" hidden>拖动空地移动，点击 NPC 自动走近并开始交谈。</p>
+      </section>
+
+      <div class="hud-drawer-shade" id="hud-drawer-shade" hidden></div>
+      <aside class="sidebar hud-drawer" id="hud-drawer" aria-label="游戏详情与设置" hidden>
+        <div class="hud-drawer-head"><strong id="hud-drawer-title">本局详情</strong><button id="hud-drawer-close" type="button" class="hud-tool" aria-label="关闭详情">×</button></div>
+        <nav class="hud-tabs" id="hud-tabs" aria-label="详情分类">
+          <button type="button" data-hud-tab="guide">庭院</button>
+          <button type="button" data-hud-tab="stats">战况</button>
+          <button type="button" data-hud-tab="equipment">装备</button>
+          <button type="button" data-hud-tab="partner">伙伴</button>
+          <button type="button" data-hud-tab="map">路线</button>
+          <button type="button" data-hud-tab="settings">设置</button>
+        </nav>
+        <section id="hub-panel" class="status-panel hub-panel" hidden>
+          <div class="hub-panel-title"><h2>尘歌壶 · 云庭</h2><div class="hub-currency"><span>洞天宝钱</span><strong id="hub-balance">38</strong></div></div>
+          <div class="hub-inventory" id="hub-materials"></div>
+          <div class="hub-prep"><span>随行伙伴</span><strong id="hub-companion">独自出发</strong><span>备战料理</span><strong id="hub-prepared">未准备料理</strong></div>
+          <p id="hub-nearby" class="hub-nearby"></p>
+          <h3>庭院指引</h3>
+          <div id="hub-guide" class="hub-guide"></div>
+          <p class="hub-howto">点击指引可自动走到 NPC，或使用方向键自由移动。</p>
+        </section>
+        <section class="status-panel" id="battle-status-panel">
+          <h2>作战状态</h2>
+          <div class="meter-label"><span>生命</span><strong id="hp-num">120 / 120</strong></div>
+          <div class="meter health" id="hp-meter" role="meter" aria-label="生命" aria-valuemin="0" aria-valuemax="120" aria-valuenow="120"><i></i></div>
+          <div class="meter-label resource-label" id="shield-label" hidden><span>护盾</span><strong id="shield-num"></strong></div>
+          <div class="meter armor" id="shield-meter" role="meter" aria-label="护盾" aria-valuemin="0" hidden><i></i></div>
+          <div class="meter-label coin-label"><span>金币</span><strong id="coin-num">0</strong></div>
+          <div class="meter-label dash-label"><span>闪避</span><strong id="dash-num">就绪</strong></div>
+          <div class="meter dash" aria-hidden="true"><i id="dash-fill"></i></div>
+          <div class="element-status" id="element-status" hidden><h3>战斗伤害</h3>
+            <p id="combat-build-status" class="relic-battle-status" hidden></p><p id="relic-battle-status" class="relic-battle-status" hidden></p><div class="damage-sources"><span>主角 <b id="damage-player">0</b></span><span>伙伴 <b id="damage-partner">0</b></span><span>反应 <b id="damage-reaction">0</b></span><span>地形 <b id="damage-terrain">0</b></span><span>圣遗物 <b id="damage-relic">0</b></span><span>强化 <b id="damage-growth">0</b></span></div>
+            <p id="reaction-last">等待元素反应</p>
+            <p id="combat-target-hp">目标 · 待命</p>
+          </div>
+        </section>
+        <section class="status-panel partner-panel" id="partner-panel" hidden>
+          <h2>随行伙伴</h2>
+          <div class="battle-portrait">
+            <img id="partner-portrait-image" width="44" height="44" alt="">
+            <div><strong id="partner-name"></strong><small id="partner-detail"></small></div>
+          </div>
+          <div class="partner-weapon" id="partner-weapon"></div>
+          <p id="partner-skill-detail"></p>
+          <p id="partner-readiness"></p>
+          <p id="partner-target">目标 —</p>
+          <div class="partner-auto-controls"><label><input type="checkbox" id="partner-skill-auto-live"> 自动战技</label>
+            <label><input type="checkbox" id="partner-burst-auto-live"> 自动大招</label></div>
+          <div class="partner-burst">
+            <div class="character-skill"><strong id="partner-burst-name"></strong><kbd data-key-action="partnerBurst">J</kbd></div>
+            <p id="partner-burst-detail"></p>
+            <p id="partner-burst-state"></p>
+            <div id="partner-charge-meter" class="meter partner-charge" role="meter" aria-label="伙伴大招充能" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          </div>
+        </section>
+        <section class="status-panel loadout">
+          <h2>装备</h2>
+          <div class="character-summary">
+            <div class="battle-portrait">
+              <img id="battle-portrait-image" width="54" height="54" alt="">
+              <div>
+                <span class="item-label">当前角色</span>
+                <strong id="role-name"></strong>
+                <small id="role-weapon-kind"></small>
+              </div>
+            </div>
+            <a id="role-reference" class="role-reference" target="_blank" rel="noopener">查阅角色技能与被动</a>
+            <p id="role-normal-detail"></p>
+            <details class="character-talents" id="character-talents" hidden>
+              <summary>角色被动</summary>
+              <dl id="character-talent-list"></dl>
+            </details>
+            <div id="role-skill-block" hidden>
+              <div class="character-skill"><strong id="role-skill"></strong><kbd data-key-action="skill">F</kbd></div>
+              <p id="role-skill-detail"></p>
+              <p id="role-skill-status"></p>
+              <div class="meter skill" aria-hidden="true"><i id="role-skill-fill"></i></div>
+            </div>
+            <div id="role-ultimate" class="character-ultimate" hidden>
+              <div class="character-skill"><strong id="role-ultimate-name"></strong><kbd data-key-action="ultimate">G</kbd></div>
+              <p id="role-ultimate-detail"></p>
+              <p id="role-ultimate-status"></p>
+              <div class="meter" aria-hidden="true"><i id="role-ultimate-fill"></i></div>
+              <p id="role-action-state" aria-hidden="true"></p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="equipment-icon weapon-icon" id="weapon-icon" aria-hidden="true"></div>
+            <div><span class="item-label">当前武器</span><strong id="weapon-name">脉冲卡宾枪</strong></div>
+          </div>
+          <p id="weapon-detail">稳定连射，适合中距离作战</p>
+          <div id="weapon-passive-block" class="weapon-passive-block" hidden>
+            <p id="weapon-attributes"></p>
+            <p id="weapon-passive"></p>
+            <a href="原神武器像素图鉴/index.html" target="_blank" rel="noopener">查阅原武器图鉴</a>
+          </div>
+          <div class="item core-item">
+            <div class="equipment-icon core-icon" id="core-icon" aria-hidden="true"></div>
+            <div><span class="item-label">Boss 招式</span><strong id="core-name">空插槽</strong></div>
+            <kbd data-key-action="core">Q</kbd>
+          </div>
+          <p id="core-detail">击败区域 Boss 后可取得招式</p>
+          <div class="meter core" id="core-meter" hidden aria-hidden="true"><i id="core-fill"></i></div>
+          <p id="run-perks" hidden></p>
+        </section>
+        <section class="status-panel journey" id="journey-panel">
+          <h2>本局路线</h2>
+          <div class="minimap" id="minimap" hidden role="img" aria-label="区域小地图"></div>
+          <p id="map-legend" class="map-legend" hidden>发亮为当前位置 · 商 补给 · 箱 宝箱 · 险 精英 · 遇 事件 · 秘 隐藏房</p>
+          <ol id="journey-list"></ol>
+        </section>
+        <section class="status-panel hud-settings" id="hud-settings">
+          <h2>音效与显示</h2>
+          <div class="settings-grid">
+            <button class="tool-button" id="aim-assist" type="button" aria-pressed="true">辅助瞄准 <span>开</span></button>
+            <button class="tool-button" id="screen-shake" type="button" aria-pressed="true">画面震动 <span>开</span></button>
+            <button class="tool-button" id="sound" type="button" aria-pressed="true">音乐与音效 <span>开</span></button>
+            <button class="tool-button" id="hud-damage-toggle" type="button" aria-pressed="true">伤害数字 <span>开</span></button>
+            <button class="tool-button" id="hud-effects-toggle" type="button" aria-pressed="false">简化特效 <span>关</span></button>
+            <button class="tool-button" id="hud-fullscreen" type="button">全屏显示</button>
+          </div>
+          <label class="settings-row">音量 <input type="range" id="audio-volume" min="0" max="100" step="5" value="80" aria-label="游戏音量"></label>
+          <label class="settings-row">触屏按钮 <select id="hud-touch-size"><option value="standard">标准</option><option value="large">加大</option></select></label>
+          <h2>历练设置</h2>
+          <label class="settings-row">下次难度 <select id="adventure-difficulty"><option value="relaxed">轻松</option><option value="standard">标准</option><option value="challenge">挑战</option></select></label>
+          <p class="settings-hint" id="difficulty-status"></p>
+          <button class="tool-button" id="tutorial-toggle" type="button" aria-pressed="true">新手引导 <span>开</span></button>
+          <h2>键鼠操作</h2>
+          <p class="settings-hint">WASD / 方向键移动 · 鼠标瞄准 · E 互动 · Esc 暂停</p>
+          <div id="hud-key-bindings" class="settings-keys"></div>
+          <p id="hud-key-message" class="settings-hint" aria-live="polite"></p>
+          <button class="action" id="hud-reset-keys" type="button">恢复默认键位</button>
+          <h2>存档备份与迁移</h2>
+          <p class="settings-hint">导出全部本地进度（命座、456料理图鉴、309圣遗物、周本徽章、木桩纪录），防止清缓存丢档。</p>
+          <div class="settings-grid">
+            <button class="tool-button" id="hud-export-save" type="button">导出存档 (JSON)</button>
+            <button class="tool-button" id="hud-import-save" type="button">导入存档文件</button>
+            <input type="file" id="hud-import-file" accept=".json" hidden>
+          </div>
+          <h2>多帧逐帧动画（4×3 精灵表）</h2>
+          <p class="settings-hint">开启：4×3 逐帧动作 + 随身悬浮实装兵器；关闭：经典原版单图直接换手持武。</p>
+          <div class="settings-grid">
+            <button class="tool-button" id="hud-anim-sheets-toggle" type="button" aria-pressed="true">4×3 逐帧动画 <span>开</span></button>
+            <button class="tool-button" id="hud-load-sheet" type="button">载入4×3逐帧表</button>
+            <input type="file" id="hud-sheet-file" accept="image/png,image/webp" hidden>
+          </div>
+          <h2>自定义原声配乐（可选 MP3 / OGG）</h2>
+          <p class="settings-hint">默认播放内置动态合成 BGM；也可导入本地 MP3/OGG 替换云庭、战斗或首领战配乐。</p>
+          <div class="settings-grid">
+            <button class="tool-button" data-bgm-pick="hub" type="button">云庭配乐</button>
+            <button class="tool-button" data-bgm-pick="battle" type="button">战斗配乐</button>
+            <button class="tool-button" data-bgm-pick="boss" type="button">首领战配乐</button>
+            <input type="file" id="hud-bgm-file" accept="audio/*" hidden>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

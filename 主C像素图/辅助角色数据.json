@@ -1,0 +1,767 @@
+[
+  {
+    "id": "A001",
+    "name": "安娜丝塔夏",
+    "element": "冰",
+    "weapon": "弓",
+    "role": "辅助",
+    "slug": "anastasya",
+    "file": "001-安娜丝塔夏.png"
+  },
+  {
+    "id": "A002",
+    "name": "达妮卡",
+    "element": "雷",
+    "weapon": "双手剑",
+    "role": "辅助",
+    "slug": "danica",
+    "file": "002-达妮卡-v2.png"
+  },
+  {
+    "id": "A003",
+    "name": "瓦列里",
+    "element": "雷",
+    "weapon": "单手剑",
+    "role": "护盾",
+    "slug": "valeriy",
+    "file": "003-瓦列里.png"
+  },
+  {
+    "id": "A004",
+    "name": "沃雅妮莎",
+    "element": "水",
+    "weapon": "法器",
+    "role": "治疗",
+    "slug": "vodyanitsa",
+    "file": "004-沃雅妮莎.png"
+  },
+  {
+    "id": "A005",
+    "name": "奥黛塔",
+    "element": "冰",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "odette",
+    "file": "005-奥黛塔.png"
+  },
+  {
+    "id": "A006",
+    "name": "旅行者（冰）",
+    "element": "冰",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-cryo",
+    "file": "006-旅行者（冰）.png"
+  },
+  {
+    "id": "A007",
+    "name": "阿罗夏",
+    "element": "雷",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "alyosha",
+    "file": "007-阿罗夏.png"
+  },
+  {
+    "id": "A008",
+    "name": "尼可",
+    "element": "火",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "nicole",
+    "file": "008-尼可.png"
+  },
+  {
+    "id": "A009",
+    "name": "布伦妮",
+    "element": "风",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "prune",
+    "file": "009-布伦妮.png"
+  },
+  {
+    "id": "A010",
+    "name": "莉奈娅",
+    "element": "岩",
+    "weapon": "弓",
+    "role": "辅助",
+    "slug": "linnea",
+    "file": "010-莉奈娅.png"
+  },
+  {
+    "id": "A011",
+    "name": "哥伦比娅",
+    "element": "水",
+    "weapon": "法器",
+    "role": "副C",
+    "slug": "columbina",
+    "file": "011-哥伦比娅.png"
+  },
+  {
+    "id": "A012",
+    "name": "叶洛亚",
+    "element": "岩",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "illuga",
+    "file": "012-叶洛亚.png"
+  },
+  {
+    "id": "A013",
+    "name": "杜林",
+    "element": "火",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "durin",
+    "file": "013-杜林.png"
+  },
+  {
+    "id": "A014",
+    "name": "雅珂达",
+    "element": "风",
+    "weapon": "弓",
+    "role": "治疗",
+    "slug": "jahoda",
+    "file": "014-雅珂达.png"
+  },
+  {
+    "id": "A015",
+    "name": "菈乌玛",
+    "element": "草",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "lauma",
+    "file": "015-菈乌玛.png"
+  },
+  {
+    "id": "A016",
+    "name": "爱诺",
+    "element": "水",
+    "weapon": "双手剑",
+    "role": "辅助",
+    "slug": "aino",
+    "file": "016-爱诺.png"
+  },
+  {
+    "id": "A017",
+    "name": "伊涅芙",
+    "element": "雷",
+    "weapon": "长柄武器",
+    "role": "副C",
+    "slug": "ineffa",
+    "file": "017-伊涅芙.png"
+  },
+  {
+    "id": "A018",
+    "name": "塔利雅",
+    "element": "水",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "dahlia",
+    "file": "018-塔利雅.png"
+  },
+  {
+    "id": "A019",
+    "name": "爱可菲",
+    "element": "冰",
+    "weapon": "长柄武器",
+    "role": "治疗",
+    "slug": "escoffier",
+    "file": "019-爱可菲.png"
+  },
+  {
+    "id": "A020",
+    "name": "伊法",
+    "element": "风",
+    "weapon": "法器",
+    "role": "治疗",
+    "slug": "ifa",
+    "file": "020-伊法.png"
+  },
+  {
+    "id": "A021",
+    "name": "伊安珊",
+    "element": "雷",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "iansan",
+    "file": "021-伊安珊.png"
+  },
+  {
+    "id": "A022",
+    "name": "梦见月瑞希",
+    "element": "风",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "yumemizuki-mizuki",
+    "file": "022-梦见月瑞希.png"
+  },
+  {
+    "id": "A023",
+    "name": "茜特菈莉",
+    "element": "冰",
+    "weapon": "法器",
+    "role": "护盾",
+    "slug": "citlali",
+    "file": "023-茜特菈莉.png"
+  },
+  {
+    "id": "A024",
+    "name": "蓝砚",
+    "element": "风",
+    "weapon": "法器",
+    "role": "护盾",
+    "slug": "lan-yan",
+    "file": "024-蓝砚.png"
+  },
+  {
+    "id": "A025",
+    "name": "欧洛伦",
+    "element": "雷",
+    "weapon": "弓",
+    "role": "副C",
+    "slug": "ororon",
+    "file": "025-欧洛伦.png"
+  },
+  {
+    "id": "A026",
+    "name": "希诺宁",
+    "element": "岩",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "xilonen",
+    "file": "026-希诺宁.png"
+  },
+  {
+    "id": "A027",
+    "name": "旅行者（火）",
+    "element": "火",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-pyro",
+    "file": "027-旅行者（火）.png"
+  },
+  {
+    "id": "A028",
+    "name": "卡齐娜",
+    "element": "岩",
+    "weapon": "长柄武器",
+    "role": "副C",
+    "slug": "kachina",
+    "file": "028-卡齐娜.png"
+  },
+  {
+    "id": "A029",
+    "name": "艾梅莉埃",
+    "element": "草",
+    "weapon": "长柄武器",
+    "role": "副C",
+    "slug": "emilie",
+    "file": "029-艾梅莉埃.png"
+  },
+  {
+    "id": "A030",
+    "name": "希格雯",
+    "element": "水",
+    "weapon": "弓",
+    "role": "治疗",
+    "slug": "sigewinne",
+    "file": "030-希格雯.png"
+  },
+  {
+    "id": "A031",
+    "name": "千织",
+    "element": "岩",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "chiori",
+    "file": "031-千织.png"
+  },
+  {
+    "id": "A032",
+    "name": "闲云",
+    "element": "风",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "xianyun",
+    "file": "032-闲云.png"
+  },
+  {
+    "id": "A033",
+    "name": "夏沃蕾",
+    "element": "火",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "chevreuse",
+    "file": "033-夏沃蕾.png"
+  },
+  {
+    "id": "A034",
+    "name": "芙宁娜",
+    "element": "水",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "furina",
+    "file": "034-芙宁娜.png"
+  },
+  {
+    "id": "A035",
+    "name": "夏洛蒂",
+    "element": "冰",
+    "weapon": "法器",
+    "role": "治疗",
+    "slug": "charlotte",
+    "file": "035-夏洛蒂.png"
+  },
+  {
+    "id": "A036",
+    "name": "旅行者（水）",
+    "element": "水",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-hydro",
+    "file": "036-旅行者（水）.png"
+  },
+  {
+    "id": "A037",
+    "name": "琳妮特",
+    "element": "风",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "lynette",
+    "file": "037-琳妮特.png"
+  },
+  {
+    "id": "A038",
+    "name": "绮良良",
+    "element": "草",
+    "weapon": "单手剑",
+    "role": "护盾",
+    "slug": "kirara",
+    "file": "038-绮良良.png"
+  },
+  {
+    "id": "A039",
+    "name": "白术",
+    "element": "草",
+    "weapon": "法器",
+    "role": "治疗",
+    "slug": "baizhu",
+    "file": "039-白术.png"
+  },
+  {
+    "id": "A040",
+    "name": "迪希雅",
+    "element": "火",
+    "weapon": "双手剑",
+    "role": "护盾",
+    "slug": "dehya",
+    "file": "040-迪希雅.png"
+  },
+  {
+    "id": "A041",
+    "name": "米卡",
+    "element": "冰",
+    "weapon": "长柄武器",
+    "role": "治疗",
+    "slug": "mika",
+    "file": "041-米卡.png"
+  },
+  {
+    "id": "A042",
+    "name": "瑶瑶",
+    "element": "草",
+    "weapon": "长柄武器",
+    "role": "治疗",
+    "slug": "yaoyao",
+    "file": "042-瑶瑶.png"
+  },
+  {
+    "id": "A043",
+    "name": "珐露珊",
+    "element": "风",
+    "weapon": "弓",
+    "role": "辅助",
+    "slug": "faruzan",
+    "file": "043-珐露珊.png"
+  },
+  {
+    "id": "A044",
+    "name": "纳西妲",
+    "element": "草",
+    "weapon": "法器",
+    "role": "副C",
+    "slug": "nahida",
+    "file": "044-纳西妲.png"
+  },
+  {
+    "id": "A045",
+    "name": "莱依拉",
+    "element": "冰",
+    "weapon": "单手剑",
+    "role": "护盾",
+    "slug": "layla",
+    "file": "045-莱依拉.png"
+  },
+  {
+    "id": "A046",
+    "name": "妮露",
+    "element": "水",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "nilou",
+    "file": "046-妮露.png"
+  },
+  {
+    "id": "A047",
+    "name": "坎蒂丝",
+    "element": "水",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "candace",
+    "file": "047-坎蒂丝.png"
+  },
+  {
+    "id": "A048",
+    "name": "旅行者（草）",
+    "element": "草",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-dendro",
+    "file": "048-旅行者（草）.png"
+  },
+  {
+    "id": "A049",
+    "name": "多莉",
+    "element": "雷",
+    "weapon": "双手剑",
+    "role": "治疗",
+    "slug": "dori",
+    "file": "049-多莉.png"
+  },
+  {
+    "id": "A050",
+    "name": "柯莱",
+    "element": "草",
+    "weapon": "弓",
+    "role": "副C",
+    "slug": "collei",
+    "file": "050-柯莱.png"
+  },
+  {
+    "id": "A051",
+    "name": "夜兰",
+    "element": "水",
+    "weapon": "弓",
+    "role": "副C",
+    "slug": "yelan",
+    "file": "051-夜兰.png"
+  },
+  {
+    "id": "A052",
+    "name": "久岐忍",
+    "element": "雷",
+    "weapon": "单手剑",
+    "role": "治疗",
+    "slug": "kuki-shinobu",
+    "file": "052-久岐忍.png"
+  },
+  {
+    "id": "A053",
+    "name": "八重神子",
+    "element": "雷",
+    "weapon": "法器",
+    "role": "副C",
+    "slug": "yae-miko",
+    "file": "053-八重神子.png"
+  },
+  {
+    "id": "A054",
+    "name": "申鹤",
+    "element": "冰",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "shenhe",
+    "file": "054-申鹤.png"
+  },
+  {
+    "id": "A055",
+    "name": "云堇",
+    "element": "岩",
+    "weapon": "长柄武器",
+    "role": "辅助",
+    "slug": "yun-jin",
+    "file": "055-云堇.png"
+  },
+  {
+    "id": "A056",
+    "name": "五郎",
+    "element": "岩",
+    "weapon": "弓",
+    "role": "辅助",
+    "slug": "gorou",
+    "file": "056-五郎.png"
+  },
+  {
+    "id": "A057",
+    "name": "托马",
+    "element": "火",
+    "weapon": "长柄武器",
+    "role": "护盾",
+    "slug": "thoma",
+    "file": "057-托马.png"
+  },
+  {
+    "id": "A058",
+    "name": "埃洛伊",
+    "element": "冰",
+    "weapon": "弓",
+    "role": "副C",
+    "slug": "aloy",
+    "file": "058-埃洛伊.png"
+  },
+  {
+    "id": "A059",
+    "name": "珊瑚宫心海",
+    "element": "水",
+    "weapon": "法器",
+    "role": "治疗",
+    "slug": "sangonomiya-kokomi",
+    "file": "059-珊瑚宫心海.png"
+  },
+  {
+    "id": "A060",
+    "name": "九条裟罗",
+    "element": "雷",
+    "weapon": "弓",
+    "role": "辅助",
+    "slug": "kujou-sara",
+    "file": "060-九条裟罗.png"
+  },
+  {
+    "id": "A061",
+    "name": "旅行者（雷）",
+    "element": "雷",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-electro",
+    "file": "061-旅行者（雷）.png"
+  },
+  {
+    "id": "A062",
+    "name": "早柚",
+    "element": "风",
+    "weapon": "双手剑",
+    "role": "治疗",
+    "slug": "sayu",
+    "file": "062-早柚.png"
+  },
+  {
+    "id": "A063",
+    "name": "枫原万叶",
+    "element": "风",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "kaedehara-kazuha",
+    "file": "063-枫原万叶.png"
+  },
+  {
+    "id": "A064",
+    "name": "罗莎莉亚",
+    "element": "冰",
+    "weapon": "长柄武器",
+    "role": "副C",
+    "slug": "rosaria",
+    "file": "064-罗莎莉亚.png"
+  },
+  {
+    "id": "A065",
+    "name": "阿贝多",
+    "element": "岩",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "albedo",
+    "file": "065-阿贝多.png"
+  },
+  {
+    "id": "A066",
+    "name": "钟离",
+    "element": "岩",
+    "weapon": "长柄武器",
+    "role": "护盾",
+    "slug": "zhongli",
+    "file": "066-钟离.png"
+  },
+  {
+    "id": "A067",
+    "name": "迪奥娜",
+    "element": "冰",
+    "weapon": "弓",
+    "role": "护盾",
+    "slug": "diona",
+    "file": "067-迪奥娜.png"
+  },
+  {
+    "id": "A068",
+    "name": "辛焱",
+    "element": "火",
+    "weapon": "双手剑",
+    "role": "护盾",
+    "slug": "xinyan",
+    "file": "068-辛焱.png"
+  },
+  {
+    "id": "A069",
+    "name": "旅行者（风）",
+    "element": "风",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-anemo",
+    "file": "069-旅行者（风）.png"
+  },
+  {
+    "id": "A070",
+    "name": "旅行者（岩）",
+    "element": "岩",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "traveler-geo",
+    "file": "070-旅行者（岩）.png"
+  },
+  {
+    "id": "A071",
+    "name": "莫娜",
+    "element": "水",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "mona",
+    "file": "071-莫娜.png"
+  },
+  {
+    "id": "A072",
+    "name": "七七",
+    "element": "冰",
+    "weapon": "单手剑",
+    "role": "治疗",
+    "slug": "qiqi",
+    "file": "072-七七.png"
+  },
+  {
+    "id": "A073",
+    "name": "琴",
+    "element": "风",
+    "weapon": "单手剑",
+    "role": "治疗",
+    "slug": "jean",
+    "file": "073-琴.png"
+  },
+  {
+    "id": "A074",
+    "name": "温迪",
+    "element": "风",
+    "weapon": "弓",
+    "role": "辅助",
+    "slug": "venti",
+    "file": "074-温迪.png"
+  },
+  {
+    "id": "A075",
+    "name": "安柏",
+    "element": "火",
+    "weapon": "弓",
+    "role": "副C",
+    "slug": "amber",
+    "file": "075-安柏.png"
+  },
+  {
+    "id": "A076",
+    "name": "芭芭拉",
+    "element": "水",
+    "weapon": "法器",
+    "role": "治疗",
+    "slug": "barbara",
+    "file": "076-芭芭拉.png"
+  },
+  {
+    "id": "A077",
+    "name": "班尼特",
+    "element": "火",
+    "weapon": "单手剑",
+    "role": "辅助",
+    "slug": "bennett",
+    "file": "077-班尼特.png"
+  },
+  {
+    "id": "A078",
+    "name": "北斗",
+    "element": "雷",
+    "weapon": "双手剑",
+    "role": "副C",
+    "slug": "beidou",
+    "file": "078-北斗.png"
+  },
+  {
+    "id": "A079",
+    "name": "菲谢尔",
+    "element": "雷",
+    "weapon": "弓",
+    "role": "副C",
+    "slug": "fischl",
+    "file": "079-菲谢尔.png"
+  },
+  {
+    "id": "A080",
+    "name": "凯亚",
+    "element": "冰",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "kaeya",
+    "file": "080-凯亚.png"
+  },
+  {
+    "id": "A081",
+    "name": "丽莎",
+    "element": "雷",
+    "weapon": "法器",
+    "role": "副C",
+    "slug": "lisa",
+    "file": "081-丽莎.png"
+  },
+  {
+    "id": "A082",
+    "name": "砂糖",
+    "element": "风",
+    "weapon": "法器",
+    "role": "辅助",
+    "slug": "sucrose",
+    "file": "082-砂糖.png"
+  },
+  {
+    "id": "A083",
+    "name": "香菱",
+    "element": "火",
+    "weapon": "长柄武器",
+    "role": "副C",
+    "slug": "xiangling",
+    "file": "083-香菱.png"
+  },
+  {
+    "id": "A084",
+    "name": "行秋",
+    "element": "水",
+    "weapon": "单手剑",
+    "role": "副C",
+    "slug": "xingqiu",
+    "file": "084-行秋.png"
+  },
+  {
+    "id": "A085",
+    "name": "重云",
+    "element": "冰",
+    "weapon": "双手剑",
+    "role": "副C",
+    "slug": "chongyun",
+    "file": "085-重云.png"
+  }
+]
